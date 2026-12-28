@@ -1,0 +1,38 @@
+{
+  "code": "mountedmap",
+  "class": "ImmaMountedMap",
+  "entityClass": "ImmaMountedMap",
+  "variantgroups": [
+    {
+      "code": "material",
+      "states": [
+        "papyrus",
+        "parchment"
+      ]
+    }
+  ],
+  "drawtype": "json",
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "textures": {
+    "all": {
+      "base": "immersivemaps:gui/map-back"
+    }
+  },
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "emitSideAo": {
+    "all": false
+  },
+  "blockmaterial": "Cloth",
+  "resistance": 0.1,
+  "lightAbsorption": 0,
+  "replaceable": 0,
+  "collisionBoxes": [],
+  "drops": []
+}

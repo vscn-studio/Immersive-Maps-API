@@ -1,0 +1,14 @@
+[
+  {
+    "op": "add",
+    "path": "/heldPriorityInteract",
+    "value": true,
+    "file": "immersivemaps:itemtypes/map-papyrus.json"
+  },
+  {
+    "op": "add",
+    "path": "/heldPriorityInteract",
+    "value": true,
+    "file": "immersivemaps:itemtypes/map-parchment.json"
+  }
+]

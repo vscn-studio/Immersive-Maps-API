@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>HansJack</Authors>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <Content Include="modinfo.json;assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ResolveUpstream" BeforeTargets="ResolveAssemblyReferences" Inputs="$(ImmersiveZip)" Outputs="$(ImmersiveDll)"
+          Condition="'$(ImmersiveDll)' == '$(Root)obj\upstream\ImmersiveMaps.dll'">
+    <Error Condition="!Exists('$(ImmersiveZip)')" Text="Set ImmersiveZip to the path to immersivemaps_1.2.1.zip, or set ImmersiveDll." />
+    <Unzip SourceFiles="$(ImmersiveZip)" DestinationFolder="$(Root)obj\upstream" Include="ImmersiveMaps.dll" />
+  </Target>
+  <Target Name="Package" DependsOnTargets="Build">
+    <ItemGroup>
+      <PackageFile Include="assets\**\*" />
+    </ItemGroup>
+    <PropertyGroup>
+      <Stage>$(IntermediateOutputPath)package</Stage>
+    </PropertyGroup>
+    <ItemGroup>
+      <StaleFiles Include="$(Stage)\assets\**\*" />
+    </ItemGroup>
+    <Delete Files="@(StaleFiles)" />
+    <MakeDir Directories="$(Stage);$(Root)artifacts" />
+    <Copy SourceFiles="$(TargetPath);modinfo.json;CHANGELOG.md" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="@(PackageFile)" DestinationFiles="@(PackageFile->'$(Stage)\assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="$(Root)artifacts\immersivemapsapi_$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>

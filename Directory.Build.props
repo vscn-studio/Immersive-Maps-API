@@ -1,0 +1,25 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Root>$(MSBuildThisFileDirectory)</Root>
+    <VINTAGE_STORY Condition="'$(VINTAGE_STORY)' == ''">$(Root)..\vs_client_linux-x64_1.22.7\vintagestory</VINTAGE_STORY>
+    <ImmersiveZip Condition="'$(ImmersiveZip)' == ''">$(USERPROFILE)\Downloads\immersivemaps_1.2.1.zip</ImmersiveZip>
+    <ImmersiveDll Condition="'$(ImmersiveDll)' == ''">$(Root)obj\upstream\ImmersiveMaps.dll</ImmersiveDll>
+    <CopyGame Condition="'$(CopyGame)' == '' and '$(MSBuildProjectName)' == 'Checks'">true</CopyGame>
+    <CopyGame Condition="'$(CopyGame)' == ''">false</CopyGame>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI" HintPath="$(VINTAGE_STORY)\VintagestoryAPI.dll" Private="$(CopyGame)" />
+    <Reference Include="VintagestoryLib" HintPath="$(VINTAGE_STORY)\VintagestoryLib.dll" Private="$(CopyGame)" />
+    <Reference Include="VSEssentials" HintPath="$(VINTAGE_STORY)\Mods\VSEssentials.dll" Private="$(CopyGame)" />
+    <Reference Include="VSSurvivalMod" HintPath="$(VINTAGE_STORY)\Mods\VSSurvivalMod.dll" Private="$(CopyGame)" />
+    <Reference Include="0Harmony" HintPath="$(VINTAGE_STORY)\Lib\0Harmony.dll" Private="$(CopyGame)" />
+    <Reference Include="protobuf-net" HintPath="$(VINTAGE_STORY)\Lib\protobuf-net.dll" Private="$(CopyGame)" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(VINTAGE_STORY)\Lib\Newtonsoft.Json.dll" Private="$(CopyGame)" />
+    <Reference Include="cairo-sharp" HintPath="$(VINTAGE_STORY)\Lib\cairo-sharp.dll" Private="$(CopyGame)" />
+    <Reference Include="SkiaSharp" HintPath="$(VINTAGE_STORY)\Lib\SkiaSharp.dll" Private="$(CopyGame)" />
+    <Reference Include="ImmersiveMaps" HintPath="$(ImmersiveDll)" Private="$(CopyGame)" />
+  </ItemGroup>
+</Project>

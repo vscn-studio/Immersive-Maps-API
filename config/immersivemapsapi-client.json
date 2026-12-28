@@ -1,0 +1,19 @@
+{
+  "IconScale": 1.0,
+  "FontScale": 1.0,
+  "PlayerScale": 1.5,
+  "HandZoom": 1.0,
+  "HandHeight": 0.0,
+  "Navigation": true,
+  "Distances": false,
+  "PlayerMarker": true,
+  "RightClickOpensList": true,
+  "NorthUp": false,
+  "HideCoordinates": false,
+  "AutoUpdate": false,
+  "AutoProspecting": false,
+  "ShowOverlays": true,
+  "MountedRange": 48,
+  "MountedBrightness": 32,
+  "OutsideWarning": true
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ImmersiveMapsAPI.csproj" />
+    <Reference Include="$(VINTAGE_STORY)\Lib\Mono*.dll" Private="true" />
+  </ItemGroup>
+</Project>

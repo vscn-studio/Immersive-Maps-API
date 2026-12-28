@@ -1,0 +1,12 @@
+{
+  "type": "Code",
+  "modid": "immersivemapsapi",
+  "name": "Immersive Maps API",
+  "version": "1.0.0",
+  "authors": ["HansJack"],
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "description": "Physical map APIs, paper drawings, mounted maps, navigation and server rules for Immersive Maps.",
+  "dependencies": { "game": "1.22.7", "immersivemaps": "1.2.1" }
+}
